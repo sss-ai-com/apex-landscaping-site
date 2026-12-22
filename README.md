@@ -1,69 +1,29 @@
-# Welcome to your Lovable project
+# APEX Landscaping & Construction website
 
-## Project info
+Live at https://www.apexlandscapingconstruction.com, hosted on Vercel.
 
-**URL**: https://lovable.dev/projects/809f8e1f-f4bf-447f-8715-a0542fe2537c
+## Making changes
 
-## How can I edit this code?
+- Pushing to `main` deploys the live site automatically (about a minute).
+- Check changes on your own computer first (see below). Work on another branch if you aren't ready for them to go live, then merge to `main`.
 
-There are several ways of editing your application.
+## Run it locally
 
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/809f8e1f-f4bf-447f-8715-a0542fe2537c) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+Needs Node 18 or newer.
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+npm ci
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Then open http://localhost:8080.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Where things are
 
-**Use GitHub Codespaces**
+- Page sections: `src/components/` (Hero, Services, Gallery, About, Testimonials, Contact, Footer)
+- Photos: most are linked from imgur in `src/components/Hero.tsx` and `src/components/Gallery.tsx`. New photos can go in `public/` and be referenced as `/your-photo.jpg`.
+- Page title and description (what Google shows): `index.html`
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Contact form
 
-## What technologies are used for this project?
-
-This project is built with .
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/809f8e1f-f4bf-447f-8715-a0542fe2537c) and click on Share -> Publish.
-
-## I want to use a custom domain - is that possible?
-
-We don't support custom domains (yet). If you want to deploy your project under your own domain then we recommend using Netlify. Visit our docs for more details: [Custom domains](https://docs.lovable.dev/tips-tricks/custom-domain/)
+The form in `src/components/contact/ContactForm.tsx` posts to an automation run by SSS-AI that emails each lead to apexlandscapingconstruction@gmail.com and saves it to a Google Sheet. Don't change the webhook URL or the field names (name, email, phone, service, message) without checking with SSS-AI first, or leads will stop arriving.
